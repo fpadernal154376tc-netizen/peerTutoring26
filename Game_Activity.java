@@ -22,16 +22,11 @@ public class Game_Activity {
             "Keep Trying!",
             "You can do this woah!",
             "Almost there!!",
+            "Great! wow!",
         };
         
         System.out.println("==== GUESS THE NUMBER ====");
         System.out.println("Guess a number from 1 to 10");
-        
-        System.out.print("Hope you know that: ");
-        
-        for (int i = 0; i < 3; i++) {
-            System.out.println(messages[i]);
-        }
         
         while (guessNumber != secretNumber) {
             
@@ -48,11 +43,21 @@ public class Game_Activity {
                 guessNumber = input.nextInt();
                 
                 checkGuess(guessNumber, secretNumber);
+
+                if (guessNumber != secretNumber){
+                    System.out.println("\n==== ENCOURAGEMENT ====");
+
+                    for (int i = 0; i < 4; i++){
+                        System.out.println(messages[i]);
+                    }
+                }
                 
             } else { 
                 System.out.println("Invalid choice!! Try again");
             }
         }
+
+        if (guessNumber != secretNumber) {}
         
         System.out.println("Congratulations! you got the correct answer, nice!");
         input.close();
@@ -69,3 +74,4 @@ public class Game_Activity {
         }
     }
 }
+    
